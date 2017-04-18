@@ -1,5 +1,3 @@
-# Using Closure Compiler with Angular
-
 [Closure Compiler](https://developers.google.com/closure/compiler/) is a JavaScript optimizer written and used at Google. We compile most of our Angular apps with it, to produce the smallest JavaScript bundles.
 
 This is part of the "ABC" effort (Angular, Bazel, and Closure). See [blog post](https://medium.com/@Jakeherringbone/what-angular-is-doing-with-bazel-and-closure-21f526f64a34).
