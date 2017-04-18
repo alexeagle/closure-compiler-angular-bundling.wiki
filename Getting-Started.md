@@ -74,3 +74,26 @@ Finally, we turn off the warnings produced by the compiler. It expects to type-c
 ```
 --warning_level=QUIET
 ```
+
+## Building the bundle
+
+First, we must run the Angular and TypeScript compilers to convert `.ts` and `.ng.html` inputs into JavaScript. We can run the `ngc` command.
+
+```
+$ ./node_modules/.bin/ngc -p path/to/tsconfig.json
+```
+
+Now we can run Closure Compiler, passing the file of flags:
+
+```
+$ java -jar node_modules/google-closure-compiler/compiler.jar --flagfile closure.conf
+```
+
+For convenience, you can wrap these in a `package.json` script:
+
+```
+"scripts": {
+    "build": "ngc -p src && yarn run closure",
+    "closure": "java -jar node_modules/google-closure-compiler/compiler.jar --flagfile closure.conf",
+  },
+```
