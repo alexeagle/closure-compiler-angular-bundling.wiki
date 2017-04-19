@@ -75,6 +75,16 @@ Finally, we turn off the warnings produced by the compiler. It expects to type-c
 --warning_level=QUIET
 ```
 
+## Configuring the Angular and TypeScript compilers
+
+Closure compiler has some restrictions on the input JS files, so we tell Angular to transform all the TypeScript files to conform. For example, we add JSDoc comments to transport some type information. Add this to your `tsconfig.json` file at the top-level (a sibling of the `"compilerOptions"` property):
+
+```
+"angularCompilerOptions": {
+    "annotateForClosureCompiler": true
+},
+```
+
 ## Building the bundle
 
 First, we must run the Angular and TypeScript compilers to convert `.ts` and `.ng.html` inputs into JavaScript. We can run the `ngc` command.
