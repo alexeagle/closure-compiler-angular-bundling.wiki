@@ -87,7 +87,7 @@ Closure compiler has some restrictions on the input JS files, so we tell Angular
 
 ## Building the bundle
 
-First, we must run the Angular and TypeScript compilers to convert `.ts` and `.ng.html` inputs into JavaScript. We can run the `ngc` command.
+First, we must run the Angular and TypeScript compilers to convert `.ts` and `.html` inputs into JavaScript. We can run the `ngc` command.
 
 ```
 $ ./node_modules/.bin/ngc -p path/to/tsconfig.json
