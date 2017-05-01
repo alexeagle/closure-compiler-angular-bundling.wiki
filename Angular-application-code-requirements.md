@@ -10,5 +10,28 @@ someObject['someProperty']
 
 The former case will be subject to aggressive Closure renaming, and the latter will not.
 
-(more explanation coming soon)
+## Example: reactive forms
+
+One example comes into play when using Angular reactive forms. Without Closure, code like this works:
+
+```
+  constructor(fb: FormBuilder) {
+    this.searchForm = fb.group({
+      size: ['large'],
+      queryText: ['']
+    });
+```
+
+When using Closure, those form control keys must be as strings:
+
+```
+  constructor(fb: FormBuilder) {
+    this.searchForm = fb.group({
+      'size': ['large'],
+      'queryText': ['']
+    });
+```
+
+
+(more explanation and examples coming soon)
 
