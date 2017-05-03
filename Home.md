@@ -15,7 +15,8 @@ First, some basic principles:
 
 ## Known Issues
 
-1. Closure compiler bug with files w/o exports https://github.com/google/closure-compiler/issues/2247
+1. Closure compiler bug with files that have no export statements.
+   https://github.com/google/closure-compiler/issues/2247
    This is known to affect files in rxjs. As a workaround, edit the file in `node_modules/rxjs/*.js` and 
    add the line
    ```exports.__CLOSURE_WORKAROUND__ = true;```
