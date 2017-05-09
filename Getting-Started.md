@@ -25,7 +25,7 @@ The full set of required options is in the example [closure.conf](https://github
 
 ## Tree-shaking and pruning
 
-- `--entry_point=./built/bootstrap`: points to your bootstrap location
+- `--entry_point=./built/bootstrap`: points to the location of the bootstrap .js file.
 - `--dependency_mode=STRICT`: turn on dead-file elimination. Any file that's not in the transitive imports of your entry point will be dropped, even if it has some side-effects.
 
 ## Input files and module loading
@@ -34,18 +34,18 @@ Unlike most tools, Closure Compiler does not locate input files on disk (eg. in 
 
 Internally, Closure compiler converts our ES2015 modules (which are file-based) into an internal module system (`goog.module`). Later when it encounters an `import` statement, the module name must match. This requires trimming a prefix off the file paths, so that a file at `prefix/path` is imported by `import 'path`` rather than `import 'prefix$path'`.
 
-FIXME(alexeagle): update the rxjs paths here
-
 ```
---js vendor/built/rxjs/**.js
---js_module_root=vendor/built
-
 node_modules/@angular/core/@angular/core.js
 --js_module_root=node_modules/@angular/core
 node_modules/@angular/common/@angular/common.js
 --js_module_root=node_modules/@angular/common
 node_modules/@angular/platform-browser/@angular/platform-browser.js
 --js_module_root=node_modules/@angular/platform-browser
+```
+
+Also point to the .js files that were written by the build:
+
+```
 --js built/**.js
 ```
 
@@ -54,8 +54,8 @@ Finally, we need to avoid Closure Compiler renaming anything that will be loaded
 Closure Compiler uses "externs" files to specify these external, non-renamable identifiers. We can just pass the bare file paths as flags:
 
 ```
-vendor/zone_externs.js
-vendor/angular_testability_externs.js
+node_modules/zone.js/dist/zone_externs.js
+node_modules/@angular/core/src/testability/testability.externs.js
 ```
 
 ## Developer convenience
@@ -82,7 +82,7 @@ Closure compiler has some restrictions on the input JS files, so we tell Angular
 ```
 "angularCompilerOptions": {
     "annotateForClosureCompiler": true
-},
+}
 ```
 
 ## Building the bundle
