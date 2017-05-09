@@ -2,6 +2,11 @@ We assume you have an existing Angular application. If not, you can use the Angu
 
 Your application needs to work with Angular's Ahead-of-time compiler, which is a requirement for using Closure Compiler.
 
+You'll need recent versions of the dependencies:
+- Angular 4.1
+- Zone.js 0.8.10
+- rxjs 5.3.1
+
 # Installation
 You'll need to have Java installed on your computer. [Zulu's OpenJDK](http://www.azul.com/downloads/zulu/) is one option. We hope to remove the need for this step in the future.
 
